@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tekis.services — Propuesta de taller: IA aplicada al crecimiento y productividad del emprendimiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0B;
+  --panel:#141414;
+  --panel-2:#161616;
+  --cream:#FAFAF2;
+  --cream-2:#FAF6EC;
+  --gray:#8E8E86;
+  --red:#FF3B30;
+  --orange:#FF9500;
+  --yellow:#FFE600;
+  --green:#2CFF6B;
+  --cyan:#00C8FF;
+  --purple:#B14CFF;
+  --pink:#FF2D95;
+  --rainbow:linear-gradient(90deg,#FF3B30,#FF9500,#FFE600,#2CFF6B,#00C8FF,#B14CFF,#FF2D95);
+  --shadow:8px 8px 0 var(--cream);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%;}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:"DM Sans",system-ui,-apple-system,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;}
+h1,h2,h3,.wordmark{font-family:"Syne","DM Sans",sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em;overflow-wrap:break-word;word-break:break-word;hyphens:auto;margin:0;}
+.mono{font-family:"Space Mono",ui-monospace,monospace;}
+
+/* ——— grano ——— */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ——— punto de marca ——— */
+.dot{
+  display:inline-block;border-radius:50%;background:var(--rainbow);
+  width:.42em;height:.42em;vertical-align:.06em;margin:0 .06em;
+  box-shadow:0 0 14px rgba(255,45,149,.75),0 0 34px rgba(177,76,255,.45);
+}
+
+/* ——— nav ——— */
+.nav{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:12px clamp(14px,4vw,40px);
+  background:rgba(11,11,11,.86);backdrop-filter:blur(10px);
+  border-bottom:1px solid #262626;
+}
+.nav .wordmark{font-size:clamp(15px,2.4vw,19px);letter-spacing:-.03em;margin-right:auto;}
+.nav-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.nav button{
+  font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  background:transparent;color:var(--gray);border:1px solid #2E2E2E;border-radius:0;
+  padding:7px 11px;cursor:pointer;transition:color .18s,border-color .18s,background .18s;
+}
+.nav button:hover,.nav button:focus-visible{color:var(--bg);background:var(--cream);border-color:var(--cream);}
+.nav button.hot{color:var(--bg);background:var(--yellow);border-color:var(--yellow);font-weight:700;}
+
+/* ——— slides ——— */
+.slide{
+  position:relative;overflow:hidden;
+  padding:clamp(48px,7vw,96px) clamp(18px,6vw,88px);
+  border-bottom:1px solid #1F1F1F;
+  min-height:min(100svh,900px);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.slide > *{position:relative;z-index:2;}
+.glow{position:absolute;border-radius:50%;filter:blur(110px);opacity:.42;pointer-events:none;z-index:1;}
+.g-pink{background:var(--pink);width:min(46vw,460px);height:min(46vw,460px);top:-140px;right:-120px;}
+.g-cyan{background:var(--cyan);width:min(40vw,400px);height:min(40vw,400px);bottom:-160px;left:-130px;opacity:.32;}
+.g-purple{background:var(--purple);width:min(38vw,380px);height:min(38vw,380px);top:40%;left:-160px;opacity:.28;}
+.g-green{background:var(--green);width:min(34vw,340px);height:min(34vw,340px);bottom:-150px;right:-110px;opacity:.22;}
+
+.eyebrow{
+  font-family:"Space Mono",monospace;font-size:clamp(10px,1.4vw,12px);letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gray);margin:0 0 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+}
+.eyebrow b{color:var(--cream);font-weight:400;}
+.rule{height:6px;width:min(220px,42vw);background:var(--rainbow);margin:22px 0 28px;}
+.num{position:absolute;top:clamp(18px,3vw,34px);right:clamp(18px,4vw,44px);z-index:3;
+  font-family:"Space Mono",monospace;font-size:12px;color:#4A4A46;letter-spacing:.14em;}
+
+/* ——— portada ——— */
+.hero-mark{font-family:"Syne",sans-serif;font-weight:800;font-size:clamp(34px,8.5vw,86px);letter-spacing:-.045em;line-height:1;margin-bottom:clamp(24px,4vw,44px);}
+.hero-mark .dot{width:.30em;height:.30em;}
+h1{font-size:clamp(30px,6.4vw,68px);max-width:19ch;}
+h1 em{font-style:normal;background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.lede{font-size:clamp(16px,2.1vw,21px);color:var(--cream-2);max-width:56ch;margin:22px 0 0;}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;}
+.tag{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.06em;padding:8px 13px;border:1px solid #2F2F2F;color:var(--cream);background:var(--panel);}
+.tag.c1{border-color:var(--cyan);color:var(--cyan);}
+.tag.c2{border-color:var(--green);color:var(--green);}
+.tag.c3{border-color:var(--pink);color:var(--pink);}
+
+/* ——— tipografía de sección ——— */
+h2{font-size:clamp(26px,4.6vw,46px);max-width:20ch;}
+h3{font-size:clamp(17px,2.1vw,22px);letter-spacing:-.01em;}
+p{margin:0 0 14px;}
+.muted{color:var(--gray);}
+.max{max-width:62ch;}
+
+/* ——— rejillas y tarjetas ——— */
+.grid{display:grid;gap:clamp(14px,2vw,22px);margin-top:clamp(26px,4vw,40px);}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));}
+.card{background:var(--panel);border:1px solid #262626;padding:clamp(18px,2.4vw,26px);}
+.card .k{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:10px;}
+.card h3{margin:0 0 8px;}
+.card p{font-size:15.5px;color:#CFCFC8;margin:0;}
+.card.lift{box-shadow:6px 6px 0 #232323;}
+.bar{height:5px;width:52px;margin-bottom:16px;}
+.b-red{background:var(--red);}.b-orange{background:var(--orange);}.b-yellow{background:var(--yellow);}
+.b-green{background:var(--green);}.b-cyan{background:var(--cyan);}.b-purple{background:var(--purple);}.b-pink{background:var(--pink);}
+
+/* ——— agenda ——— */
+.agenda{margin-top:clamp(26px,4vw,38px);border-top:1px solid #262626;}
+.row{display:grid;grid-template-columns:120px 1fr;gap:clamp(12px,3vw,30px);padding:18px 0;border-bottom:1px solid #262626;align-items:start;}
+.row .t{font-family:"Space Mono",monospace;font-size:13px;color:var(--cream);letter-spacing:.04em;padding-top:2px;}
+.row .t span{display:block;color:var(--gray);font-size:11px;margin-top:4px;}
+.row h3{margin:0 0 6px;}
+.row p{margin:0;color:#C6C6BF;font-size:15.5px;}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:6px;}}
+
+/* ——— listas ——— */
+ul.check{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:11px;}
+ul.check li{position:relative;padding-left:26px;color:#D6D6CF;font-size:16px;}
+ul.check li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--rainbow);}
+
+/* ——— bio ——— */
+.bio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3.4vw,40px);align-items:start;margin-top:clamp(24px,3.6vw,36px);}
+@media(max-width:860px){.bio{grid-template-columns:1fr;}}
+.eco{background:var(--panel-2);border:1px solid #262626;padding:clamp(18px,2.4vw,26px);box-shadow:8px 8px 0 #1D1D1D;}
+.eco li{list-style:none;padding:13px 0;border-bottom:1px dashed #2C2C2C;}
+.eco ul{padding:0;margin:14px 0 0;}
+.eco li:last-child{border-bottom:0;}
+.eco b{font-family:"Syne",sans-serif;font-weight:700;font-size:17px;}
+.eco span{display:block;color:var(--gray);font-size:14px;margin-top:3px;}
+.creds{display:grid;gap:18px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));}
+.creds > div{border-left:3px solid transparent;border-image:var(--rainbow) 1;padding-left:16px;}
+.creds .k{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:8px;}
+.creds p{margin:0;font-size:14.5px;line-height:1.55;color:#CFCFC8;}
+
+/* ——— precio ——— */
+.price{
+  background:var(--panel);border:2px solid var(--cream);box-shadow:var(--shadow);
+  padding:clamp(20px,3vw,34px);margin-top:clamp(26px,4vw,38px);
+  width:min(100%,560px);max-width:100%;
+}
+.price .amount{
+  font-family:"Syne",sans-serif;font-weight:800;
+  font-size:clamp(32px,5.6vw,56px);line-height:1.05;letter-spacing:-.035em;
+  max-width:100%;overflow-wrap:break-word;
+}
+.price .amount small{font-size:.26em;letter-spacing:.02em;color:var(--gray);font-weight:700;display:block;margin-top:14px;line-height:1.5;font-family:"Space Mono",monospace;}
+.price .inc{margin-top:20px;padding-top:18px;border-top:1px solid #2A2A2A;}
+
+/* ——— botones magnéticos ——— */
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:clamp(26px,4vw,36px);}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:"Space Mono",monospace;font-size:14px;font-weight:700;letter-spacing:.04em;
+  text-decoration:none;padding:15px 24px;border:2px solid var(--cream);
+  background:var(--cream);color:var(--bg);box-shadow:var(--shadow);
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;will-change:transform;
+}
+.btn:hover{box-shadow:3px 3px 0 var(--cream);}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:8px 8px 0 #232323;}
+.btn.ghost:hover{background:var(--cream);color:var(--bg);box-shadow:3px 3px 0 #232323;}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#0B0B0B;box-shadow:8px 8px 0 var(--cream);}
+.btn.pink:hover{box-shadow:3px 3px 0 var(--cream);}
+button.btn{cursor:pointer;}
+
+a{color:var(--cyan);}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;}
+
+footer{padding:clamp(30px,5vw,54px) clamp(18px,6vw,88px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;}
+footer .wordmark{font-size:20px;}
+footer p{margin:0;font-size:13px;}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+
+@media print{
+  .nav,.no-print{display:none!important;}
+  body{background:#0B0B0B;}
+  .slide{page-break-after:always;break-after:page;min-height:auto;padding:34px 30px;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .glow{filter:blur(90px);}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav no-print">
+  <div class="wordmark">tekis<span class="dot"></span>services</div>
+  <div class="nav-btns">
+    <button data-scroll="taller">Taller</button>
+    <button data-scroll="contenido">Contenido</button>
+    <button data-scroll="agenda">Agenda</button>
+    <button data-scroll="mi">Sobre mí</button>
+    <button data-scroll="inversion" class="hot">Inversión</button>
+  </div>
+</nav>
+
+<!-- 01 PORTADA -->
+<section class="slide" id="portada">
+  <div class="glow g-pink"></div><div class="glow g-cyan"></div>
+  <span class="num">01 / 09</span>
+  <div class="hero-mark">tekis<span class="dot"></span>services</div>
+  <p class="eyebrow"><b>Propuesta de taller</b> · Mentors HUB · Reto Zapopan</p>
+  <h1>IA aplicada al <em>crecimiento y la productividad</em> del emprendimiento</h1>
+  <p class="lede">Dos horas prácticas para que equipos de startups de base tecnológica pasen de "usar IA para redactar" a usarla para investigar, decidir y validar.</p>
+  <div class="tags">
+    <span class="tag c1">2 horas</span>
+    <span class="tag c2">70% práctica</span>
+    <span class="tag c3">Incubación y aceleración</span>
+    <span class="tag">En línea</span>
+  </div>
+  <p class="eyebrow" style="margin-top:36px;">Imparte · <b>Nancy N. Salazar</b> · Fundadora de tekis.services · TEDx Speaker · LinkedIn Top Voices</p>
+</section>
+
+<!-- 02 EL TALLER -->
+<section class="slide" id="taller">
+  <div class="glow g-purple"></div>
+  <span class="num">02 / 09</span>
+  <p class="eyebrow">El taller</p>
+  <h2>La IA no acelera una startup: acelera al equipo que ya sabe qué preguntar</h2>
+  <div class="rule"></div>
+  <p class="lede">La mayoría de los equipos ya abrió un chat de IA. Pocos lo han conectado a las decisiones que mueven el negocio: a quién le vendemos, por qué nos elegirían, qué probamos primero y con qué evidencia.</p>
+  <div class="grid g2">
+    <div class="card lift">
+      <span class="k">Objetivo</span>
+      <p>Aprender a utilizar herramientas de inteligencia artificial para acelerar tareas clave del emprendimiento: investigación de mercado, desarrollo de propuestas de valor, optimización de la productividad y la toma de decisiones, creación de contenido y validación de idea.</p>
+    </div>
+    <div class="card lift">
+      <span class="k">Para quién</span>
+      <p>Beneficiarios de Reto Zapopan: startups de base tecnológica en fase de incubación y de aceleración. Fundadoras y fundadores, equipos pequeños y perfiles técnicos que no necesitan una introducción a la IA, sino un método para aplicarla.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 CONTENIDO -->
+<section class="slide" id="contenido">
+  <div class="glow g-cyan"></div><div class="glow g-green"></div>
+  <span class="num">03 / 09</span>
+  <p class="eyebrow">Contenido · 5 bloques</p>
+  <h2>Cada bloque termina con algo hecho, no con algo entendido</h2>
+  <div class="grid g3">
+    <div class="card">
+      <div class="bar b-red"></div>
+      <span class="k">01</span>
+      <h3>Investigación de mercado</h3>
+      <p>Investigación profunda con IA sin comprarle alucinaciones: cómo pedir fuentes, contrastar cifras, mapear competencia y detectar el segmento donde el dolor es más caro.</p>
+    </div>
+    <div class="card">
+      <div class="bar b-orange"></div>
+      <span class="k">02</span>
+      <h3>Propuesta de valor</h3>
+      <p>De la descripción técnica al mensaje que se entiende en 7 segundos. Iterar posicionamiento, generar variantes y someterlas a prueba de claridad.</p>
+    </div>
+    <div class="card">
+      <div class="bar b-green"></div>
+      <span class="k">03</span>
+      <h3>Productividad y decisiones</h3>
+      <p>Sistemas, no trucos sueltos: qué delegar a la IA, qué automatizar y cómo armar un brief de decisión que ordene opciones, riesgos y costo de equivocarse.</p>
+    </div>
+    <div class="card">
+      <div class="bar b-cyan"></div>
+      <span class="k">04</span>
+      <h3>Creación de contenido</h3>
+      <p>Producir con voz propia y a ritmo de startup: perfil de voz, repurposing de una idea a varios formatos y control de calidad para que no suene genérico.</p>
+    </div>
+    <div class="card">
+      <div class="bar b-purple"></div>
+      <span class="k">05</span>
+      <h3>Validación de idea</h3>
+      <p>Montar un experimento en la sesión: landing o formulario, hipótesis medible y criterio de decisión antes de mirar los números.</p>
+    </div>
+    <div class="card" style="border-color:#3A3A3A;background:var(--panel-2);">
+      <div class="bar b-pink"></div>
+      <span class="k">Transversal</span>
+      <h3>Criterio y riesgos</h3>
+      <p>Datos sensibles, propiedad intelectual, sesgos y el costo de decidir con información inventada. Optimismo crítico aplicado a las herramientas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 AGENDA -->
+<section class="slide" id="agenda">
+  <div class="glow g-pink"></div>
+  <span class="num">04 / 09</span>
+  <p class="eyebrow">Agenda · 120 minutos</p>
+  <h2>Ruta de la sesión</h2>
+  <div class="agenda">
+    <div class="row"><div class="t">00 — 10<span>10 min</span></div><div><h3>Encuadre</h3><p>Dónde la IA sí mueve la aguja en una startup temprana y dónde sólo genera trabajo bonito. Diagnóstico rápido de cómo la usa hoy cada equipo.</p></div></div>
+    <div class="row"><div class="t">10 — 30<span>20 min</span></div><div><h3>Investigación de mercado en vivo</h3><p>Ejercicio guiado sobre el propio proyecto: tamaño de mercado, competencia y hallazgos con fuentes verificables.</p></div></div>
+    <div class="row"><div class="t">30 — 50<span>20 min</span></div><div><h3>Propuesta de valor</h3><p>Reescritura del mensaje principal, variantes por segmento y prueba de claridad entre pares.</p></div></div>
+    <div class="row"><div class="t">50 — 70<span>20 min</span></div><div><h3>Productividad y toma de decisiones</h3><p>Montaje de un flujo repetible y de un brief de decisión sobre un dilema que el equipo tenga abierto esta semana.</p></div></div>
+    <div class="row"><div class="t">70 — 90<span>20 min</span></div><div><h3>Contenido con voz propia</h3><p>Perfil de voz del proyecto y producción de una pieza lista para publicar.</p></div></div>
+    <div class="row"><div class="t">90 — 110<span>20 min</span></div><div><h3>Validación</h3><p>Experimento armado en la sesión, con hipótesis, señal a medir y criterio de decisión.</p></div></div>
+    <div class="row"><div class="t">110 — 120<span>10 min</span></div><div><h3>Cierre y preguntas</h3><p>Siguientes 7 días: qué implementar primero y cómo medirlo. Entrega de materiales.</p></div></div>
+  </div>
+</section>
+
+<!-- 05 METODOLOGÍA -->
+<section class="slide" id="metodologia">
+  <div class="glow g-green"></div><div class="glow g-purple"></div>
+  <span class="num">05 / 09</span>
+  <p class="eyebrow">Metodología</p>
+  <h2>Se trabaja con el proyecto real de cada participante</h2>
+  <div class="grid g3">
+    <div class="card"><div class="bar b-yellow"></div><h3>Manos en el teclado</h3><p>Cada bloque abre con una demostración corta y sigue con ejecución guiada. Nadie sale con apuntes de algo que no probó.</p></div>
+    <div class="card"><div class="bar b-cyan"></div><h3>Herramientas accesibles</h3><p>Se usan versiones gratuitas o freemium. Sin dependencia de un solo proveedor: lo que se enseña es el criterio, no el botón.</p></div>
+    <div class="card"><div class="bar b-pink"></div><h3>Ejemplos representativos</h3><p>Casos de startups de base tecnológica en incubación y aceleración, con perfiles y voces diversas del ecosistema.</p></div>
+  </div>
+  <ul class="check">
+    <li>Formato en línea. Funciona en Zoom, Meet o Teams, con salas de trabajo si el programa las habilita.</li>
+    <li>Cupo recomendado: hasta 30 participantes para conservar el acompañamiento uno a uno.</li>
+    <li>Requisitos: laptop por participante y conexión estable. Se comparte con anticipación la lista de cuentas gratuitas que conviene crear antes de la sesión.</li>
+    <li>Contenido adaptado previamente al perfil de los proyectos de Reto Zapopan, con una llamada breve de alineación.</li>
+  </ul>
+</section>
+
+<!-- 06 ENTREGABLES -->
+<section class="slide" id="entregables">
+  <div class="glow g-cyan"></div>
+  <span class="num">06 / 09</span>
+  <p class="eyebrow">Qué se llevan</p>
+  <h2>Materiales que siguen trabajando después del taller</h2>
+  <div class="grid g2">
+    <div class="card lift"><div class="bar b-red"></div><h3>Biblioteca de prompts</h3><p>Prompts probados por bloque: investigación, propuesta de valor, decisiones, contenido y validación. Listos para adaptar al proyecto.</p></div>
+    <div class="card lift"><div class="bar b-green"></div><h3>Plantillas de trabajo</h3><p>Brief de decisión, perfil de voz de marca y guion de experimento de validación.</p></div>
+    <div class="card lift"><div class="bar b-purple"></div><h3>Stack recomendado</h3><p>Selección corta de herramientas por tarea, con nivel de costo y en qué caso conviene cada una.</p></div>
+    <div class="card lift"><div class="bar b-pink"></div><h3>Checklist de uso responsable</h3><p>Qué información no se comparte, cómo verificar datos y cómo documentar lo generado con IA.</p></div>
+  </div>
+</section>
+
+<!-- 07 SOBRE MÍ -->
+<section class="slide" id="mi">
+  <div class="glow g-purple"></div><div class="glow g-pink"></div>
+  <span class="num">07 / 09</span>
+  <p class="eyebrow">Acerca de mí</p>
+  <h2>Nancy N. Salazar</h2>
+  <div class="rule"></div>
+  <div class="bio">
+    <div>
+      <p class="lede" style="margin-top:0;">Fundadora de <b>tekis.services</b>, práctica de consultoría en transformación digital, talleres de IA aplicada y productos digitales. Acompaño a empresas, PyMES y profesionales en la adopción de tecnologías emergentes: procesos que se sostienen, decisiones con evidencia y productos que sí salen.</p>
+      <p class="muted">Trabajo desde el optimismo crítico: las herramientas abren puertas, y también hay que saber cuándo no usarlas. Ese criterio es lo que se lleva quien toma el taller.</p>
+      <div class="creds">
+        <div>
+          <span class="k mono">Formación</span>
+          <p>Ingeniera en Tecnologías de la Información (Universidad Tecnológica de León) y Maestra en Administración de Tecnologías de la Información por el Tecnológico de Monterrey, con mención honorífica de excelencia. Google Cloud Gen AI Leader y Practitioner en AI Tools for Business Strategy (Colectivo23).</p>
+        </div>
+        <div>
+          <span class="k mono">Mentoría a startups</span>
+          <p>Mentora de emprendimiento, tecnología e innovación en Google for Startups, Startup México, Tecnológico de Monterrey, Techstars, Askha México y Laboratoria. Claustro académico de la Universidad Iberoamericana; antes Platzi y CENTRO.</p>
+        </div>
+        <div>
+          <span class="k mono">Reconocimientos</span>
+          <p>LinkedIn Top Voices 2022 en Tecnología e Innovación en México. Una de los "100 emprendedores más inspiradores de México" (ASEM). Una de las 50 mujeres en Latinoamérica construyendo la Web3 (CryptoConexión y Mastercard). Conferencista internacional y TEDx Speaker. Coautora de <i>Cultura Digital II</i> (Cengage).</p>
+        </div>
+        <div>
+          <span class="k mono">Sector público y divulgación</span>
+          <p>Coordinadora de Planeación Estratégica Digital en la Dirección General de Tecnologías de la Información y Gobierno Digital del Municipio de León, Guanajuato. Divulgadora del acercamiento de niñas y mujeres a la tecnología: Tecnolochicas (Fundación Televisa) y BécALAS.</p>
+        </div>
+      </div>
+    </div>
+    <div class="eco">
+      <span class="k mono" style="font-size:11px;letter-spacing:.18em;color:var(--gray);text-transform:uppercase;">Ecosistema tekis 🌈</span>
+      <ul>
+        <li><b>tekis<span class="dot"></span>comm</b><span>Comunidad curada en WhatsApp: becas, empleos, women in tech, cursos gratuitos, startups, internships y eventos.</span></li>
+        <li><b>tekis<span class="dot"></span>news</b><span>Newsletter en LinkedIn.</span></li>
+        <li><b>tekis<span class="dot"></span>mindset</b><span>Podcast en Spotify.</span></li>
+      </ul>
+      <a class="btn ghost" style="margin-top:20px;font-size:12px;padding:12px 18px;" href="https://chat.whatsapp.com/J8SkEvJMfJZHoII4nUNcxC" target="_blank" rel="noopener">Conocer tekis.comm</a>
+    </div>
+  </div>
+</section>
+
+<!-- 08 INVERSIÓN -->
+<section class="slide" id="inversion">
+  <div class="glow g-green"></div><div class="glow g-pink"></div>
+  <span class="num">08 / 09</span>
+  <p class="eyebrow">Inversión</p>
+  <h2>Taller completo de 2 horas</h2>
+  <div class="price">
+    <div class="amount">MX$7,000<small>IVA incluido · Se emite factura</small></div>
+    <div class="inc">
+      <span class="k mono" style="font-size:11px;letter-spacing:.18em;color:var(--gray);text-transform:uppercase;">Incluye</span>
+      <ul class="check" style="margin-top:12px;">
+        <li>Sesión en línea de 2 horas, en la plataforma que use el programa.</li>
+        <li>Llamada previa de alineación y adaptación de casos al perfil de los proyectos.</li>
+        <li>Biblioteca de prompts, plantillas y stack recomendado para cada participante.</li>
+        <li>Espacio de preguntas durante toda la sesión.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:22px;font-size:14.5px;">Grabación de la sesión, sesión de seguimiento y acompañamiento uno a uno a los proyectos se cotizan aparte si el programa los requiere.</p>
+</section>
+
+<!-- 09 CONTACTO -->
+<section class="slide" id="contacto">
+  <div class="glow g-pink"></div><div class="glow g-cyan"></div>
+  <span class="num">09 / 09</span>
+  <p class="eyebrow">Siguiente paso</p>
+  <h2>Agendamos una llamada de 15 minutos y ajustamos el taller a los proyectos</h2>
+  <div class="rule"></div>
+  <div class="cta-row">
+    <a class="btn pink" href="https://wa.me/524771786634" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <a class="btn ghost" href="mailto:hola@nancynsalazar.tech?subject=Taller%20IA%20aplicada%20-%20Reto%20Zapopan">hola@nancynsalazar.tech</a>
+  </div>
+  <p class="mono muted" style="margin-top:34px;font-size:13px;">nancynsalazar.tech · tekis.services</p>
+</section>
+
+<footer>
+  <div class="wordmark">tekis<span class="dot"></span>services</div>
+  <p class="mono muted">Nancy N. Salazar · Propuesta para Mentors HUB · Reto Zapopan</p>
+</footer>
+
+<script>
+// Navegación interna
+document.querySelectorAll('[data-scroll]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var el = document.getElementById(b.dataset.scroll);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+// Botones magnéticos
+var fine = window.matchMedia('(pointer:fine)').matches;
+var calm = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(fine && !calm){
+  document.querySelectorAll('.btn').forEach(function(b){
+    b.addEventListener('mousemove', function(e){
+      var r = b.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width/2) * .18;
+      var y = (e.clientY - r.top - r.height/2) * .28;
+      b.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    });
+    b.addEventListener('mouseleave', function(){ b.style.transform = 'translate(0,0)'; });
+  });
+}
+</script>
+</body>
+</html>
